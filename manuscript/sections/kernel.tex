@@ -1,0 +1,46 @@
+\section{Pairwise branch balance}\label{sec:kernel}
+Each vertex of a finite rooted metric tree may carry own mass $p_i\ge0$, $\sum_i p_i=1$. Edge lengths are positive. For incomparable vertices $i,j$, let $a,b$ be the total masses on their respective child sides at their lowest common ancestor. Put $\beta_p(i,j)=4ab/(a+b)^2$; set it to zero if both masses vanish or the vertices are comparable (including equality). This is the two-category Gini--Simpson evenness. For a nonnegative distance kernel $k$ on pairs put
+\[
+ W=\sum_{i<j}p_ip_j k(i,j),\quad N=\sum_{i<j}p_ip_j k(i,j)\beta_p(i,j),
+ \qquad B_k=N/W,
+\]
+with $B_k=0$ at $W=0$. For path distance $d$, $W$ is half the quadratic diversity of Rao \cite{rao}. A postorder pass gives $W=\sum_e\ell_e s_e(1-s_e)$. At a fork let $s_i$ and $t_i$ be the mass and the sum of mass times distance to the fork in child branch $i$. The pair weight across children $i,j$ is $s_i t_j+s_j t_i$ by path additivity. This yields $N$ in $O(|V|+\sum_v d_v^2)$ operations, $d_v$ denoting degree.
+
+For the main kernel independently sample a reference $z$ from $p$ and put
+\[
+ D_z(i,j)=\frac{2d(i,j)}{d(i,j)+d(i,z)+d(j,z)},\qquad k_p(i,j)=\sum_zp_zD_z(i,j)
+\]
+with $0/0=0$. Write $N_\star,W_\star,\bst$ for the resulting totals and score. On a tree $D_z$ is the length of the symmetric difference of the two paths from $z$, divided by their union length. It is a weighted Jaccard distance, a metric \cite{kosub,franzoi}, bounded by one. The average $k_p$ is a metric and is invariant under common length rescaling. It avoids dependence on a chosen root for distances; $\beta$ still uses the biological root. Direct evaluation over $m$ positive vertices costs $O(m^3)$ operations once distances and split sides are known.
+
+\begin{theorem}\label{thm:kernel}
+We have $W_\star=(1-\sum_i p_i^3)/3$. Both $B_d$ and $\bst$ vanish exactly when all positive-mass vertices lie on one ancestral chain. They equal one exactly when there are at least two such vertices and every distinct positive pair is incomparable with equal masses on its two child sides. They are invariant under deletion of empty subtrees and distance-preserving suppression of empty unary vertices, including promotion of a unary root. Suppose that the finite set of surviving positive vertices has convergent masses, positive limiting distances between distinct survivors and unchanged rooted split relations. When all other mass vanishes, $\bst$ converges to the score on the survivors, without bounds on the number or lengths of vanishing branches. If one vertex carries mass $1-e$, both scores are at most $5e$.
+\end{theorem}
+\begin{proof}
+For any triple not consisting of a single repeated vertex, the sum of the three reference choices of $D$ is two. Exchangeability of three independent draws and division by two for unordered endpoints give the denominator identity. A weighted mean of numbers in $[0,1]$ with positive weight on each distinct positive pair has the claimed endpoints. A zero-mass deletion and a unary contraction preserve all distances between supported vertices and the masses of their two child sides at each true split. This proves invariance.
+
+Let $x$ have mass $1-e$. A split involving $x$ has one side of mass at least $1-e$ and another of mass at most $e$, and so $\beta\le4e$. For any metric $k$ the pair weight $W_{\rm rest}$ avoiding $x$ is at most $e W_x/(1-e)$ by $k(i,j)\le k(i,x)+k(x,j)$ and summation. Its fraction of total weight is at most $e$, giving $B_k\le5e$. For multiple survivors, at most $1-(1-e)^3$ of the three-draw probability uses any nonsurvivor. Its bounded integrand has vanishing contribution. On the finite set of surviving triples, distances and the masses on the two relevant sides converge, and comparable pairs remain zero. The limiting denominator is positive. The one-survivor case follows from the preceding $5e$ bound.
+\end{proof}
+For $B_d$ an additional sufficient condition with multiple survivors is vanishing total path weight of all pairs involving nonsurvivors. A star shows why lengths matter: two unit edges with masses $(1-e)/2$ and a third of length $L$ and mass $e$ give $B_d\to1/(1+2c)$ when $eL\to c\in[0,\infty]$. The common pair tends to weight $1/2$ and has score one; the rare pairs weigh $e(1-e)(1+L)$ and their local scores tend to zero. Removing the third leaf leaves score one.
+
+\begin{theorem}\label{thm:lip}
+For probability vectors on a common positive-length rooted tree,
+\[
+ |\bst(p)-\bst(q)|\le48\|p-q\|_1.
+\]
+If $W_\star(q)>0$ the bound $25\|p-q\|_1/(4W_\star(q))$ also holds. Deleting mass $e$ and renormalizing gives $\|p-q\|_1=2e$. No bound of order $o(e)$ is uniform.
+\end{theorem}
+\begin{proof}
+For a fixed metric of diameter $M$, the change in endpoint products has sum at most $\delta=\|p-q\|_1$ over unordered pairs. At one fork let $a,b$ be two child masses under $q$, and $u,v$ the absolute mass changes in those subtrees. A normalized side share changes by at most $(u+v)/(a+b)$, and $4t(1-t)$ has slope at most four in absolute value. The total old cross weight is at most $Mab$, and $ab(u+v)/(a+b)\le bu+av$. Summing over forks counts each pair of endpoints selected from $|p-q|$ and $q$ at most once, at its common ancestor. Thus $|N(p)-N(q)|\le5M\delta$, $|W(p)-W(q)|\le M\delta$. Replacing $k_q$ by $k_p$ adds at most $\delta/4$ to the numerator since $|k_p-k_q|\le\delta/2$ and the endpoint products sum to at most $1/2$. The explicit $W_\star$ changes by at most $\delta$. The ratio identity gives the second bound.
+
+For a uniform constant integrate along $p(t)=(1-t)p+tq$ with tangent $h=q-p$. On the open segment support is fixed. Choose a largest atom $x$ of mass $m=1-r$. The denominator is at least $r/3$ since $\sum p_i^3\le m^2$, $|W'_\star|=|\sum p_i^2 h_i|\le\delta/2$, and $\bst\le5r$. Split the numerator derivative into endpoint masses, reference mass and split scores. For each endpoint $i$, $\sum_{j\ne i}p_j\beta_{ij}\le5r$: the term at $x$ costs at most $4r$ and all other masses sum to $r$. Thus the first part costs $5r\delta$. The second costs at most $r\delta/2$ as the unordered endpoint mass is at most $(1-m^2)/2\le r$. At a fork, $|\beta'|\le4(u+v)/(a+b)$, now $u,v$ summing $|h|$. For pairs involving $x$ the denominator is at least $m$, and the sum of endpoint products is at most $mr$, giving $4r\delta$. For the remaining pairs remove $x$ from each child mass to obtain $a_0,b_0$. Then $a_0b_0(u+v)/(a+b)\le b_0u+a_0v$, which sums to at most $r\delta$ by the common-ancestor count. Including the factor four gives $|N'_\star|\le(27/2)r\delta$. The quotient derivative is at most $[(27+5)r\delta/2]/(r/3)=48\delta$. Continuity at endpoints includes the one-atom case. Finally two leaf masses $1-e,e$ give $\bst=4e(1-e)$ before deletion and zero afterwards.
+\end{proof}
+
+\paragraph{Limits of the axioms.}
+A large atom at a root and two leaves of mass $e/2$ below one child have a single equal fork. Rewarding every tree with exclusively equal forks by one conflicts with continuity to the branchless limit of score zero. Even if mass occurs only on leaves, keeping a binary split with masses $1/2,1/4,1/4$ gives two equal forks and score one; contracting the internal edge to zero merges them to a three-leaf star whose unequal masses give $B_d=41/45$, $\bst=221/243$ for equal unit terminal edges. The cross-pair local balances are $8/9,8/9,1$, with respective pair weights in proportions $2:2:1$ or $11:11:5$. This is the reason for the surviving split assumption.
+
+A further restriction concerns star trees. If two equal branches give score one and a score in $[0,1]$ is continuous under loss of mass and nondecreasing under transfers from a larger share to a smaller one without inversion, every positive distribution with largest share at most $1/2$ must also score one. Indeed let $p$ be sorted, $u=(1/2,1/2,0,\ldots)$ and $u_t=(1-t)u+tp$. The first two shares have surplus over their targets in $p$. Transfer it to later shares until all match $p$, with donors always at least as large as recipients. Thus $F(p)\ge F(u_t)\to1$. The three-category conflict has antecedents in ecological evenness \cite{ricotta}. This explains which change to the transfer principle the pairwise construction entails.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.78\textwidth]{figures/star-pruning.pdf}
+\caption{On a unit three-leaf star the third mass is $e$ and the other masses are $(1-e)/2$. At $e=0$ both indices score the surviving two-leaf tree as one (filled point). The open circle gives the entropy score approached from positive $e$.}
+\end{figure}

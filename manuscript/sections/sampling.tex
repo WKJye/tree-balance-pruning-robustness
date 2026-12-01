@@ -1,0 +1,42 @@
+\section{Sampling, observations and identifiability}\label{sec:sampling}
+\paragraph{Sampled branching patterns.}
+Choose a bounded $[0,1]$ statistic of the relation induced by $k$ independent probability-weighted draws; samples of distinct individuals may correspond to the same vertex. Conditional on all draws surviving deletion of mass $e$, the draws follow the renormalized surviving law. Any pattern preserved on surviving tuples therefore changes in expectation by at most $1-(1-e)^k\le ke$. For $n\ge k$ the average over all $k$-subsets of sample indices is unbiased by exchangeability (for a nonsymmetric statistic use increasing sample-index order). This is the usual U-statistic argument \cite{u}. A true three-way split with three child masses at least $\eta$ is detected with probability at least $1-3(1-\eta)^n$ by a union bound. A three-way split and a resolved version can have identical observations when a rare third leaf is absent. A shared two-leaf subtree and the same mass vector then give equal-prior testing error at least $(1-e)^n/2$ by coupling.
+
+The direct four-leaf star and two perfectly balanced pairs of unit-mass leaves both have $\bst=1$. The probability that three independently sampled leaves occupy three different children of one vertex is $3/8$ and zero, respectively. In general this probability is $6\sum_v\sum_{i<j<k}s_i s_j s_k$, by uniqueness of the common three-way split. A full score identifies a split property, whereas this pattern can distinguish those two trees.
+
+\begin{proposition}\label{prop:biased}
+No fixed finite sample size admits an estimator from i.i.d. vertex labels and their induced relations whose expectation equals $\bst$ for every abundance vector, even on a known three-leaf unit star.
+\end{proposition}
+\begin{proof}
+Set the masses to $((1-t)/2,(1-t)/2,t)$. If $k$ is the third leaf outside a pair then $k_p(i,j)=1-p_k/3$: choosing an endpoint as reference gives one and the third gives $2/3$. Substituting the three pairs gives
+\[
+ 1-\bst(t)=\frac{2t(5+t)(1-3t)^2}{3(1+t)^4}.
+\]
+Every fixed-length label string has probability polynomial in $t$ and, on the known tree, determines its induced relations. A finite-mean estimator has expectation polynomial in $t$, including independent randomization by conditioning on the observed string. Equality throughout $(0,1)$ would give a polynomial identity after clearing the denominator, impossible at $t=-1$.
+\end{proof}
+
+\paragraph{Cell counts on a known entropy skeleton.}
+Here empirical frequencies use the original degrees even if some branches have zero sample count. Assume a fixed finite tree, all terminal leaves positive, i.i.d. labels of size $n$ and $B(p)>0$. Internal nodes may have mass. Write $h_i=a_i-Jd_i$ for the influence numerator from Proposition~\ref{prop:fixed}, with value zero at the root, and use hats for sample values, assigning any bounded score if $\hat B=0$. Put $K_n=\sum_{v:k_v\ge2}\hat m_v\KL(\hat r_v\|r_v)/\log k_v$. The same path identity gives $\hat B(\hat J-J)=\bar h-K_n$. On the positive edge simplex $K_n=O_p(n^{-1})$, by Taylor expansion, so $\sqrt n(\hat J-J)$ tends to a centered normal law of variance $\operatorname{Var}_p(h_i)/B^2$. This includes zero variance. If the tree has no unary vertex, variance zero is equivalent to $J=1$: when $h_i=0$ throughout positive support, use a leaf-only distribution equalizing every fork in the identity to get $B^*(1-J)=-K\le0$. The converse follows from $a_i=d_i$.
+
+More precisely,
+\[
+ 2n K_n\ \Longrightarrow\ \sum_{v:k_v\ge2} Z_v/\log k_v,
+ \qquad Z_v\text{ independent},\quad Z_v\sim\chi^2_{k_v-1}.
+\]
+Indeed for one observation set $U_{vc}=1_{C_{vc}}-r_{vc}1_{R_v}$, where $C_{vc}$ is its child-side event and $R_v$ is strict descent from $v$. Its local covariance is $m_v(\operatorname{diag}r_v-r_vr_v^\top)$. Distinct fork blocks have zero covariance: their supports are disjoint, or the upper block is constant on the supporting region of the lower centered block. The multivariate CLT gives independent Gaussian limits. Expanding KL to second order gives the quadratic form on the orthogonal complement of $\sqrt{r_v}$, of dimension $k_v-1$. In particular $2n\hat B(1-\hat J)$ has the displayed limit at full score. Under local departures from equal shares with $\sqrt n(r_{v,n}-\mathbf1/k_v)\to b_v$ and positive limiting $m_v$, centering at the equal shares gives noncentral blocks with noncentrality $m_v k_v\|b_v\|_2^2$.
+
+Let $F_n(t)=\E[Y\log Y]$ for $Y\sim\operatorname{Bin}(n,t)$. Expansion of each empirical KL term, using the marginal subtree counts, gives exactly
+\[
+ n\E K_n=\sum_{v:k_v\ge2}
+ \frac{\sum_c F_n(s_{vc})-F_n(m_v)-n\sum_c s_{vc}\log r_{vc}}{\log k_v}.
+\]
+Writing $C_T=\sum_v(k_v-1)/\log k_v$ over true forks, the plug-in bias is
+\[
+ \E\hat J-J=-n^{-1}\bigl[C_T/(2B)+\operatorname{Cov}_p(h_i,d_i)/B^2\bigr]+o(n^{-1}).
+\]
+The quadratic form calculation gives $\E K_n=C_T/(2n)+o(n^{-1})$: outside a fixed positive-mass neighborhood there is exponentially small probability by binomial concentration, and inside the third-order Taylor remainder has expectation $O(n^{-3/2})$. The same reciprocal-denominator expansion yields the covariance term from $\E[\bar h(\hat B-B)]=\operatorname{Cov}(h_i,d_i)/n$. These asymptotics hold at fixed positive masses. For $M>0$ observed nonroot samples on $K\ge2$ allowed labels, the conditional total-variation error is at most $t=\sqrt{\log((2^K-2)/\alpha)/(2M)}$ with coverage $1-\alpha$: apply the one-sided Hoeffding inequality to each proper nonempty subset and take a union bound \cite{hoeffding}. Theorem~\ref{thm:modulus} converts this to a score radius $\omega_m(\min(1,Dt/\hat B_{\rm cond}))$ using nonroot conditional empirical depth. If no such label is observed use $[0,1]$.
+
+\paragraph{Read counts and sampling bias.}
+If the sampling chances differ by a factor at most $\rho\ge1$, the observation is a multiplicative tilt by weights in $[1,\rho]$. Its total variation from the original law is at most $(\sqrt\rho-1)/(\sqrt\rho+1)$. To see this, for any event of original probability $t$ the observed probability is at most $\rho t/(1+(\rho-1)t)$, maximized in excess of $t$ at $t=1/(1+\sqrt\rho)$ when $\rho>1$. The likelihood ratios of the edge laws also have range ratio at most $\rho$, since they use subtree-average sampling weights divided by a common normalizer. Theorem~\ref{thm:modulus} thus bounds the fixed-tree score error by $\omega_m((\sqrt\rho-1)/(\sqrt\rho+1))$. Unrestricted sampling bias can conceal a change from a balanced two-leaf population to a $9:1$ population indefinitely.
+
+For a prespecified marker at $v$ assume a known tree, single origin, no loss, diploid tumor and normal cells, one variant copy in carriers, known purity $\tau>0$ and symmetric error $0\le b<1/2$. Read counts at depth $D_j$ are binomial with success probability $\theta_j=b+(1-2b)\tau S_{v(j)}/2$, where $S_v$ is inclusive subtree abundance; own mass is $S_v-\sum_c S_c$. Similar bulk observation models precede this analysis \cite{satas}. For $m$ markers use the simultaneous bands $|Y_j/D_j-\theta_j|\le\sqrt{\log(2m/\alpha)/(2D_j)}$; the union bound gives coverage at least $1-\alpha$ without assuming independence across markers. Minimize and maximize the score over the feasible abundance polytope, combining distinct support/tree possibilities if needed. When $B$ has a positive lower bound on a fixed skeleton, its minimum score occurs at a vertex: the numerator is concave by the entropy perspective and every convex combination has ratio at least the minimum ratio of its vertices. For the maximum write $y=p/B(p)$ and $t=1/B(p)$; then $B(y)=1$, $\sum y=t$, every linear inequality $Mp\le b'$ becomes $My\le tb'$, and the objective is the concave $A(y)$ by homogeneity. The supplied fast program instead encloses child masses and uses coordinatewise monotonicity of the entropy perspective to obtain conservative bounds. Its coverage assumes the stated read model.

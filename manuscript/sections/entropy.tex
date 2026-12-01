@@ -1,0 +1,71 @@
+\section{Entropy on a fixed and a pruned skeleton}\label{sec:entropy}
+Let $p_i$ be a probability distribution of own masses on the vertices of a finite rooted tree. For a child $c$ of $v$ let $s_{vc}$ be its inclusive subtree mass, $m_v=\sum_cs_{vc}$, and let $r_{vc}=s_{vc}/m_v$ when $m_v>0$. Let $k_v$ denote the number of children (on a fully occupied initial skeleton) and $d_i$ the edge depth from the root. Write $h(t)=-t\log t-(1-t)\log(1-t)$ and $H(r)=-\sum r_c\log r_c$, with $0\log0=0$. The original unit-edge score \cite{lemant,manoj} is
+\[
+ A=\sum_{v:k_v\ge2}m_v H(r_v)/\log k_v,\qquad
+ B=\sum_v m_v=\sum_i d_i p_i,\qquad J=A/B .
+\]
+Zero-mass terms contribute zero; a unary vertex contributes only to $B$. We assume positive denominators where this ratio is used. The root's own mass cancels upon conditioning on the nonroot population. With a fixed skeleton its boundary value uses the original degrees even if some child masses vanish. For full binary trees with mass only on leaves the numerator is the entropy of the leaf distribution in bits, by cancellation of all internal $s\log s$ terms.
+
+\begin{proposition}\label{prop:fixed}
+Fix allowable nonroot support, with $p_i>0$ there. Put
+\[
+ a_i=\sum_{v\prec i:k_v\ge2}-\log r_{v,c(i)}(p)/\log k_v,
+ \qquad g_i=(a_i-J(p)d_i)/B(p).
+\]
+For any distribution $q$ on that support, put $K=\sum_{v:k_v\ge2}m_v(q)\KL(r_v(q)\|r_v(p))/\log k_v$. Then
+\[
+ B(q)(J(q)-J(p))=B(p)\sum_i g_i(q_i-p_i)-K,
+ \qquad 0\le K\le\KL(q\|p)/\log 2.
+\]
+The sharp first-order absolute change per unit total variation is $\max g_i-\min g_i$.
+\end{proposition}
+\begin{proof}
+Replace each entropy under $q$ by cross entropy relative to $p$ minus KL divergence. Summing the cross-entropies along paths gives $\sum q_i a_i$ and $\sum p_i a_i=A(p)$. The formula follows by subtracting $J(p)B(q)$. The relative entropy between endpoint distributions is the expectation of a sum of log likelihood ratios along the path to the sampled endpoint. At every node first decide whether to stop and then, on continuation, select the child. Discarding nonnegative stop/continue divergences bounds the sum of child divergences weighted by $m_v(q)$, proving the inequality. For $t=\TV(p,q)$ the divergence is bounded by $\sum(q_i-p_i)^2/p_i\le2t^2/\min p_i$. Thus the first-order change is $\sum g_i(q_i-p_i)$, with its sharp extrema obtained by transferring $t$ between the extreme $g_i$.
+\end{proof}
+
+The sharp conditional-entropy modulus for a common alphabet is classical \cite{alhejji}. The next form accommodates a separate normalizing logarithm at every fork.
+\begin{theorem}\label{thm:modulus}
+For fixed original degrees define the edge law $P(v,c)=s_{vc}(p)/B(p)$, and define $Q$ from $q$ likewise. Let $m$ be the smallest nonunary fork degree and put $x=\min(\TV(P,Q),1-1/m)$. The sharp uniform bound is
+\[
+ |J(q)-J(p)|\le [h(x)+x\log(m-1)]/\log m=:\omega_m(\TV(P,Q)).
+\]
+Chains have constant score zero. If the maximum depth is $D$, then
+\[
+ \TV(P,Q)\le\min\bigl(1,D\TV(p,q)/\max(B(p),B(q))\bigr).
+\]
+\end{theorem}
+\begin{proof}
+For any edge law $P$, let $F(P)$ be its expected normalized conditional entropy of the child given the parent, assigning zero at a unary node. Fix $z\ge0$, $a=\log_m(1+(m-1)m^{-z})$. At a fork of degree $k\ge m$, put $b_c=Q(c\mid v)$ (arbitrary for zero parent mass), $u_c=k^{-a}[b_c+(1-b_c)k^{-z}]$, and $f_c=-\log_k u_c$. Then $\sum u_c\le1$: with $\gamma=\log_m k\ge1$, $y=m^z\ge1$, this reduces to $(y+m-1)^\gamma-y^\gamma\ge m^\gamma-1$, by monotonicity. Also $a\le f_c\le a+z$ and $f_c\le a-\log_k b_c$ for $b_c>0$. Take $f=a$ at a unary edge. Gibbs' inequality for normalized $u$ gives $F(P)\le\E_P f$ and the last comparison gives $\E_Q f\le F(Q)+a$. The range of $f$ bounds $|F(P)-F(Q)|\le a+z\TV(P,Q)$ after interchanging laws. For $0<\delta<1-1/m$ choose $z=\log_m((m-1)(1-\delta)/\delta)$, for greater $\delta$ take zero, and use continuity at zero. The common mass of the edge laws is at least $\sum_i d_i\min(p_i,q_i)/\max(B(p),B(q))$, giving the depth conversion. An $m$-leaf star with mass one on a single leaf, then mass $x$ moved equally onto the others, attains the formula. Strictly positive distributions approximate it.
+\end{proof}
+
+At a boundary point $p$, consider $p_t=(1-t)p+tq$ on the same skeleton. The coefficient of $t\log(1/t)$ in $J(p_t)-J(p)$ is
+\[
+ B(p)^{-1}\sum_{v:k_v\ge2,\ m_v(p)>0}
+ \frac{\sum_{c:s_{vc}(p)=0}s_{vc}(q)}{\log k_v};
+\]
+the remainder is $O(t)$ when $B(p)>0$. Indeed a positive base term in $x\log x$ changes by $O(t)$, a newly activated edge produces the displayed term, and at an entirely new fork its numerator is homogeneous of degree one. With mass at the root, small variation of the unconditional distribution need not give small score change: the two distributions $(1-t,t/2,t/2)$ and $(1-t,3t/4,t/4)$ on a binary root and leaves keep distinct scores as $t\downarrow0$.
+
+\begin{theorem}\label{thm:jump}
+At a boundary distribution $q$ let $r_v$ now denote the count of surviving nonempty children, and let $H_v$ denote the entropy of their normalized masses. Write $F=A/B$ for the frozen score. Delete empty subtrees and then suppress a specified set $C$ of zero-own-mass unary vertices, resetting surviving edges to unit length. Put
+\[
+ G=\sum_{2\le r_v<k_v}m_v H_v(1/\log r_v-1/\log k_v),
+ \qquad U=\sum_{v\in C}m_v .
+\]
+When $B>U$ the induced score minus $F$ equals $(G+FU)/(B-U)$. In the leaf-only model with at least two surviving leaves, height at most $D\ge1$ and maximum degree $\Delta\ge2$, the largest jump under full suppression is $1-\log2/(D\log\Delta)$.
+\end{theorem}
+\begin{proof}
+Deleting empty child branches preserves all strict descendant masses and entropies; the numerator gains $G$ and the denominator stays $B$. A suppressed unary carries no numerator and loses exactly its descendant mass from $B$. Thus the induced score is $(A+G)/(B-U)$, proving the identity. It is the boundary jump because $x\log x$ is continuous at zero before changing original degrees. Every surviving fork's old numerator is at least $\log2/\log\Delta$ times its new one. The old mean depth is at most $D$ and the induced mean depth $\bar d$ is at least one. Hence $F\ge J_{\rm ind}\bar d\log2/(D\log\Delta)$. To attain the bound put two surviving masses $1/2,1/2$ in two different branches of a $\Delta$-way root. Extend each of their paths to depth $D$ by binary forks, supplying a vanishing side leaf at each. The other $\Delta-2$ root children disappear. The induced score is one and the old numerator and denominator are $\log2/\log\Delta$ and $D$. The case $D=1$ uses just the star.
+\end{proof}
+
+Another experimental operation in Lemant et al.\ transfers all mass $t$ of a child subtree $w$ into its parent $v$. Denote the removed subtree's numerator and denominator by $A_w,B_w$, let $m=m_v$, $k=k_v$ before transfer and $H_-$ be the natural-log entropy of the remaining children's renormalized mass shares. For $k\ge2$ put $L=mh(t/m)/\log k$ and for $k\ge3$ put $G'=(m-t)H_-(1/\log(k-1)-1/\log k)$, using zero for inapplicable terms. Then
+\[
+ J'-J=\frac{J(t+B_w)-A_w-L+G'}{B-t-B_w}.
+\]
+Indeed the parent's total inclusive mass is preserved and the entropy chain rule first separates the removed child. At a binary parent, $B_w\le dt$ for removed subtree height $d$, and $mh(t/m)\le h(t)$ by monotonicity in $m\le1$. This yields absolute error at most $[(d+1)t+h(t)/\log2]/(B-t-B_w)$. At a larger parent $G'$ can have a strictly positive limit.
+
+\begin{theorem}\label{thm:risk}
+Let $n\ge1$ labelled samples be i.i.d. from positive leaves of a finite rooted full binary tree with zero internal masses. Observations give all sampled labels and their true induced topology with unary paths suppressed; suppressed lengths are unavailable. Over all tree sizes, minimax expected absolute error for $J$ is $1/2$, even if every label and its true mass is supplied.
+\end{theorem}
+\begin{proof}
+Take $r=2^h$ common leaves sharing mass $1-e$, and $rk$ rare leaves sharing mass $e$. Begin with the complete height-$h$ common tree. In the first tree add a fork at one common leaf, retaining it and putting all rare leaves in the other branch. In the second extend each common leaf by $k$ successive binary forks with one new rare side leaf each. Both trees have the same abundance vector. Their numerators tend to $h$ bits as $e\downarrow0$, and mean depths tend respectively to $h+1/r$ and $h+k$. Couple labels exactly. With probability $(1-e)^n$ every sampled label is common and the induced topologies agree. For any estimator, sharing also its randomization, the sum of risks is at least $(1-e)^n|J_1-J_2|$. Take first $e\downarrow0$, then $k\to\infty$, then $h\to\infty$. The constant estimator $1/2$ meets the lower bound. On each fixed positive tree the probability of a missing leaf is at most $\sum_i(1-p_i)^n$ and empirical masses converge almost surely, so the usual induced-tree estimate is pointwise consistent.
+\end{proof}

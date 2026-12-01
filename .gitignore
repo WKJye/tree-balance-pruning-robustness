@@ -1,0 +1,10 @@
+.lake/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+/manuscript/main.pdf

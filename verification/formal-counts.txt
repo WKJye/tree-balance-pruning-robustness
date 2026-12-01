@@ -1,0 +1,14 @@
+ExtensionInference: 45 theorems
+ExtensionInferencePruning: 31 theorems
+ExtensionTreeKernel: 48 theorems
+ExtensionTreeSensitivity: 14 theorems
+ExtensionInferenceLengths: 17 theorems
+ExtensionEntropySections: 11 theorems
+ExtensionTreeCompression: 19 theorems
+ExtensionTreeExtremes: 15 theorems
+ExtensionMissedSampling: 15 theorems
+ExtensionStarObstruction: 20 theorems
+ExtensionSamplingPatterns: 33 theorems
+ExtensionHiddenAtom: 24 theorems
+ExtensionRationalTree: 25 theorems
+317 theorems across 13 mathematical modules passed the axiom audit.

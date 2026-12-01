@@ -1,0 +1,89 @@
+\section{Sharp envelopes for a missing terminal vertex}\label{sec:one}
+Fix the original root and the observed metric skeleton $T$ with normalized masses $q_i$ on at least two distinct vertices. A restoration assigns $sq_i$ to the old vertices, $s=1-e$, and mass $e$ to one new terminal vertex $z$. Attach it directly to an old vertex or to the interior of an old edge, using positive new length $L$. Old root-to-vertex distances and split relations are preserved. Error here means restored score minus observed score $B_0=\bst(T,q)$, which reverses the convention used for a deletion jump. Put $W_0=(1-\sum q_i^3)/3$ and $A_{ij}=q_iq_j k_q(i,j)$.
+
+\begin{theorem}\label{thm:one}
+Each attachment type has a compact one- or two-dimensional parameter closure on which the exact fixed-$e$ score is a rational function for rational data. The sharp lower and upper first-order errors are $ec_-+O_{T,q}(e^2)$ and $ec_++O_{T,q}(e^2)$ uniformly over all attachments, including unbounded new edge lengths. Their coefficients are the extrema of the function in \eqref{eq:coefficient}.
+\end{theorem}
+\begin{proof}
+For an old incomparable pair of split masses $a,b$, indicators $I_a,I_b$ describe whether the new leaf enters each side. Put $f(a,b)=4ab/(a+b)^2$. Its updated balance is $b_{ij}(e)=f(sa+eI_a,sb+eI_b)$, with derivative
+\[
+ \dot\beta_{ij}=4(b-a)(bI_a-aI_b)/(a+b)^3 .
+\]
+For a new-old incomparable pair $(i,z)$ write $a_i,b_i$ for the two old masses facing $i,z$ in that enlarged topology. Put $g_i(e)=f(sa_i,sb_i+e)$ and $\gamma_i=f(a_i,b_i)$; $a_i\ge q_i>0$. Comparable pairs always contribute zero. Write $h_i=L+d(g,i)$ for the distance from $i$ to the new leaf attached at $g$. Let $U_{ij},V_{ij},V_{ji}$ be $2(d_{ij},h_i,h_j)/(d_{ij}+h_i+h_j)$ and define
+\[
+ \mathcal H(b,g)=\sum_i q_i^2 g_i+
+ \sum_{i<j}q_iq_j(U_{ij}b_{ij}+V_{ij}g_i+V_{ji}g_j).
+\]
+Classify the three abundance draws by the number selecting $z$. No new draw gives the old kernel with updated balance. With one new draw the three reference choices give $\mathcal H$; with two only a new endpoint and reference can contribute. Therefore
+\begin{align*}
+ N_e &=s^3\sum A_{ij} b_{ij}(e)+es^2\mathcal H(b(e),g(e))
+           +e^2s\sum q_i g_i(e),\\
+ W_e &=s^3W_0+es .
+\end{align*}
+Differentiating the quotient at zero yields
+\begin{equation}\label{eq:coefficient}
+ F(g,L)=\bigl(\sum A_{ij}\dot\beta_{ij}+\mathcal H(\beta,\gamma)-B_0\bigr)/W_0 .
+\end{equation}
+To justify optimization of the expansion, parametrize an edge by its fractional position $t$, and set $u=L/(1+L)$. Each $r_i(t)=d(g,i)$ is affine along that edge. The common denominator of the three geometric ratios becomes $(1-u)(d_{ij}+r_i+r_j)+2u\ge2\min(d_{ij},1)>0$. The numerator of each ratio is separately affine in $t,u$. For $e\le e_0<1$ all nonzero abundance denominators are bounded below by $(1-e_0)\min q_i$ (the minimum over positive masses) and $W_e\ge (1-e_0)^3W_0$. Thus the quotient has bounded second derivative in $e$ uniformly on each parameter closure. The number of types is finite. Compact extrema may be approached within the same type, retaining that type's split rule at an endpoint; immediate attachment at a vertex is a separate type. This proves the uniform expansion and sharpness. At finite $e$, extrema of a ratio of separately affine polynomials with positive denominator on a rectangle are enclosed by its four corner values, because normalized bilinear interpolation is a convex combination of corner ratios. Applying this term by term on progressively finer rectangles supplies certified bounds. Real quantifier elimination also gives exact extrema for real algebraic inputs \cite{bpr}.
+\end{proof}
+For two surviving leaves of masses $a\ge b>0$, $a+b=1$, put $h=ab$, $d=a-b$. The observed balance is $4h$ and $W_0=h$. Direct substitution in \eqref{eq:coefficient} gives $-4(1-hU)$ for a new root branch, $-4d-4h(1+V)$ on the heavy side, and $4d-4h(1+V')$ on the light side. Thus $c_-=-4$, $c_+=4(a-b-ab)$: each triangle ratio is in $[0,1]$, the first lower bound is approached on a very long root branch, and the upper bound on a short extension at the lighter leaf. Extremizers on a boundary can remain unattained at every positive finite length.
+
+\section{Arbitrarily many hidden vertices}\label{sec:many}
+Now allow any finite hidden population of total own mass $0<e<1$. Branches may attach at multiple sites, with positive lengths unbounded. One can restrict hidden masses to new leaves, or allow positive internal vertices. Hidden ancestors on subdivisions of the surviving skeleton are included only when explicitly admitted. The single-tip comparison below uses the same fixed root and host tree. Let $l_k,u_k$ be the infimum and supremum over at most $k$ hidden positive vertices, and $L_\infty,U_\infty$ over unrestricted finite restorations.
+
+\begin{theorem}\label{thm:many}
+The unrestricted endpoints are $L_\infty=\lim_k l_k$, $U_\infty=\lim_k u_k$. The closure of attainable scores is the whole interval. With $W_1=s^3W_0+es$ they satisfy
+\[
+ L_\infty\le\frac{W_1l_1}{W_1+e^3/3},\qquad
+ U_\infty\ge\frac{W_1u_1+e^3/3}{W_1+e^3/3}.
+\]
+Thus the single-tip lower endpoint persists exactly if it is zero, and the upper exactly if it is one. The first-order coefficients as $e\downarrow0$ are the same as for one terminal vertex.
+\end{theorem}
+\begin{proof}
+Replace the one hidden tip in any restoration of score $S$ by a purely hidden subtree with conditional masses $h$, score $B_H$ and denominator $W_H$. Shrink its edge lengths by a common factor going to zero, retaining the old tip as its zero-mass root. With two hidden endpoints and an external reference the new distance ratio tends to zero. With all three inside the new cluster its score is invariant under rescaling; all other terms converge to the original values. Thus the new score tends to $(W_1 S+e^3W_HB_H)/(W_1+e^3W_H)$. A star on $m$ equal leaves gives $B_H=1$ and $W_H=(1-m^{-2})/3$. A comb on the same masses has numerator at most $4(m-1)/m^2$: at a split with sides $1,k$ in leaf units its cross mass $k/m^2$ is multiplied by $4k/(1+k)^2$ and a kernel at most one. Taking the corresponding near-optimal $S$ and sending $m\to\infty$ proves both inequalities. In the terminal-only model, one of at most $k$ hidden masses has $t\ge e/k$ and the same substitution with $W\le1/3$ gives $L_\infty\le l_k/(1+(e/k)^3)$ and $U_\infty\ge1-(1-u_k)/(1+(e/k)^3)$. An incomparable surviving pair has positive lower-bounded balance and weight for fixed $e$, so $l_k>0$ in this case.
+
+After discarding unmarked empty leaves and unmarked unary vertices, at most $2(|V(T)|+k)-1$ vertices remain. Enumerate these finitely many marked rooted topologies. Each surviving old edge fixes the sum of its subdividing lengths; positive hidden masses sum to $e$. The displayed score is rational in masses and lengths with positive denominators on each open admissible cell. Semialgebraic feasibility therefore characterizes its extrema at finite $k$ for algebraic inputs. Taking the nested union gives the claimed limits. Two feasible trees can be combined by subdividing their common old skeleton at all attachment points and grafting both sets of extra branches. Interpolate the two hidden mass measures on this common tree. At the extremes removing empty branches preserves the original score; in between the total hidden mass remains $e$ and the score varies continuously. This also works for hidden masses at old-edge positions when the model permits them.
+
+For the first-order assertion write the hidden conditional distribution $\nu$. Terms with two or more hidden draws have total probability $O(e^2)$. For entirely old triples the derivative of each old balance is linear in hidden mass on its two sides. For triples with one hidden draw the zero-order pair balance suffices: the old endpoint supplies a positive side of mass at least $s\min q_i$, ensuring uniform error $O(e)$. All kernels are bounded by one and the distribution-dependent hidden cubic moment affects $W_\star$ only at order $e^3$. Hence the score difference is $e\int F(z)\,d\nu(z)+O_{T,q}(e^2)$ uniformly. A hidden ancestral mass is represented to first order by the limit of a short side tip at its site. Averaging cannot improve either single-tip coefficient; single tips are admissible.
+\end{proof}
+
+\begin{proposition}\label{prop:stop}
+For algebraic observed data, any specified positive error in the two unrestricted endpoints can be met by a finite optimization. Take integers $K,J,R,M\ge2$, $1/m_0<s\min q_i$, and put
+\begin{align*}
+ H&=1+R+\cdots+R^{J-1},\qquad
+ m_{t+1}=\lceil K^2Hm_t/e\rceil,\qquad k=Hm_{M-1},\\
+ \eta&=(6/m_0+8/\sqrt K+25/K+1/M+1/J+4/R)/(s^3W_0).
+\end{align*}
+Then $l_k-\eta\le L_\infty\le l_k$ and $u_k\le U_\infty\le u_k+\eta$.
+\end{proposition}
+\begin{proof}
+Fix any restoration with mass $sq+e\nu$ and score $S$. Choose $m$ uniformly from the $M$ indicated scales. To approximate from above draw $m$ sites independently from $\nu$ with equal conditional weights. To approximate from below draw $mR^j$ sites with slot weights $1/(JmR^j)$ for each $0\le j<J$. Both schemes have at most $Hm$ slots of weight at most $1/m$ and preserve total hidden mass. Repeated sites are merged. Retain only sampled sites and necessary connecting paths. The induced distances and split positions agree on sampled points.
+
+Couple the three draws from empirical slots with three true draws. A repeated slot has probability at most $3/m_0$ by the union bound on the three pairs; distinct slots may legitimately hit the same vertex. Off this event the true positions can be generated ahead of the scale. Replacing repeated slots by fresh draws costs at most $3/m_0$ in each bounded numerator and denominator. For a split with true total $r=a+b\ge K/m$, condition on the endpoint locations from distinct slots. Each of the two empirical side masses has variance at most $r/m$, since its unconditioned slot weights sum to one and their squares sum to at most $1/m$. Fixing up to three slots changes each mean by at most $3/m$. The elementary share inequality
+\[
+ |f(\hat a,\hat b)-f(a,b)|\le 4(|\hat a-a|+|\hat b-b|)/r
+\]
+then bounds expected error by $8/\sqrt K+24/K$. It follows by writing $f=4t(1-t)$ and expanding $r(\hat t-t)$ using the two mass errors.
+
+If $r\le e/(KHm)$ both sides lack any positive surviving mass. The two endpoints occupy hidden slots. The probability that another slot hits either side is at most $Hm\,r/e\le1/K$. When none does, equal slots give empirical balance one for the upper construction. For the lower construction the two selected slots are in the same group with unconditional probability $1/J$; otherwise their weights differ by at least $R$, yielding balance at most $4/R$. These are one-sided errors, sufficient for the corresponding extrema. For a fixed true pair the intermediate range $e/(KHm)<r<K/m$ occurs at most once among the scales by their spacing. Its expected cost is at most $1/M$. The estimates use bounded kernels, and charge collisions separately before conditioning. Altogether the upper construction gives $\E[\hat N-S\hat W]\ge-\eta s^3W_0$, the lower gives the opposite one-sided bound. Some realization attains each inequality, and $\hat W\ge s^3W_0$ from the three-survivor event. Divide and take extrema. All reciprocal error terms can be made arbitrarily small.
+\end{proof}
+
+\paragraph{Independent and shared restorations.}
+At fixed $e$, a strictly higher observed score $i$ can be reversed by $j$ exactly when $L_i(e)<U_j(e)$, because each endpoint admits arbitrarily close witnesses and the restorations are independent. Equality excludes strict reversal and permits ties only if both endpoints are attained. For unknown but equal $e\in[0,E]$ consider the infimum of the gap over this single variable. A fixed-$e$ certificate does not automatically cover a shared interval.
+
+To certify many-vertex bounds at fixed $e$, write $W_{\max}=(1-s^3\sum q_i^3)/3$. Lower bounds $n,d$ on $N,W-N$ imply $n/W_{\max}\le\bst\le1-d/W_{\max}$. Drop the nonnegative contributions with two or three hidden draws. For an old pair let $a,b$ be its surviving true side masses, $m=a+b$, $z_0=a/m$ and let $d'$ be the hidden mass entering either side with fraction $v$ on the first. Concentrate all hidden mass at a random hidden location $H$ drawn by its conditional mass. The actual share and expected concentrated share are respectively $z_0+d'(v-z_0)/(m+d')$ and $z_0+d'(v-z_0)/(m+e)$. Both lie in $[l,u]=[a/(m+e),(a+e)/(m+e)]$. Since $d'(e-d')\le e^2/4$, $|f'|\le4\max_{[l,u]}|1-2z|$ for $f(z)=4z(1-z)$, and $f(\E Z)-\E f(Z)=4\operatorname{Var}(Z)\le(u-l)^2$, the actual balance is bounded below by $\E f(Z_H)-\zeta$ and above by $\E f(Z_H)+\zeta+(u-l)^2$, where
+\[
+ \zeta=\max_{[l,u]}|1-2z|\,\frac{\max(a,b)e^2}{m^2(m+e)}.
+\]
+One-hidden-triple contributions use the individual interval for each split share and the three geometric ratios from the single-tip proof. Their linear combination is bounded on each parameter rectangle by its corner ratios. Keeping the same $H$ in the surviving and one-hidden terms and then bounding its expectation by the minimum over attachment sites gives the computable outer certificate. Explicit positive-length reversed trees certify the complementary pairs.
+
+There are 45 distinct score comparisons on unit-length two-leaf trees with larger masses $0.50,0.55,\ldots,0.95$, nine on the five unordered four-leaf shapes after omitting one tie, and 66 on the twelve five-leaf shapes. For the latter two sets masses are equal, every internal child is one unit below its parent, and all leaves have depth $n-1$. Table~\ref{tab:ranking} counts the comparisons certified stable. Each remaining comparison has a strict reversing witness.
+\begin{table}[ht]\centering
+\caption{Stable observed rankings at the indicated fixed missing mass. Each column counts strictly ordered observed pairs; common initial ties are excluded.}\label{tab:ranking}
+\input{sections/ranking-table}
+\end{table}
+For the unit-length two-leaf trees with masses $(2/3,1/3)$ and $(3/4,1/4)$, the one-tip critical common mass is the single root in $(0,1)$ of
+\[
+ P(e)=15-331e-3373e^2-7345e^3-3462e^4+288e^5,
+\]
+approximately $0.03323442713$. On $[0,0.033]$ the finite certificate bounds all ten endpoint candidates of the higher tree above the ten of the lower. On $[0.033,0.034]$ it identifies the two active candidates, of gap $(1-e)P(e)/[36(1+2e)(3+e)(1+3e)^2]$. The same two candidates exist as limits for every $e$; $P'(e)<0$ on $[0,1]$ since $1440e^4\le1440e^3$. At the critical mass both limiting sites are excluded faces. The archive verifies the interval signs via rational Bernstein coefficients after clearing positive denominators. At all larger masses below one, finite legal attachments give strict reversals. The unrestricted-many case admits additional reversals; its fixed benchmark is not a common-cap result.

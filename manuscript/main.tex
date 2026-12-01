@@ -1,0 +1,40 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,booktabs,graphicx}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.65in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pruning Limits and Robust Branch Balance on Weighted Rooted Trees},pdfauthor={KJye Wang}}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\bst}{B_\star}
+\makeatletter
+\let\reportsetauthors\@setauthors
+\renewcommand{\@setauthors}{\begingroup\let\MakeUppercase\@firstofone\reportsetauthors\endgroup}
+\makeatother
+\title[Pruning limits and robust branch balance]{Pruning Limits and Robust Branch Balance on Weighted Rooted Trees}
+\author{KJye Wang}
+\date{Technical Report --- Version 0.1, December 2026}
+\begin{document}
+\begin{abstract}
+Removing arbitrarily little mass from a rooted tree may change an entropy-based balance index by almost its full range. We compute the jump under deletion and unary suppression, its sharp height-and-degree bound, and the minimax error from a sampled induced topology. For a branch-length generalization, distance-preserving compression permits jumps of either sign approaching unit magnitude. We introduce a pairwise branch balance score whose distance kernel averages over an independently sampled reference vertex. Its denominator depends only on the abundance distribution. The score is invariant under unary suppression, continuous under pruning even with unbounded rare branches, and globally Lipschitz in abundance. We derive sharp one-tip error envelopes, a finite-accuracy characterization for arbitrarily many missing vertices, and certified ranking comparisons. Sampling and impossibility results distinguish the balance of surviving branches from reconstruction of the original topology.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Deletion of a low-abundance lineage changes both masses and topology. Lemant et al.\ showed that their normalized Shannon index can jump at a change of support, although in their simulation the median response to removal of rare clones was small \cite{lemant}. Noble and Verity extend these indices to trees with branch lengths using entropy on horizontal sections \cite{noble}. Schubr's equal-weight broom theorem concerns extrema at fixed positive support \cite{schubr}. Here we quantify a distinct operation: loss of support when the missing mass tends to zero. Constant topology, deletion of empty branches and compression of surviving unary vertices have different mathematical limits.
+
+Our first results give exact jump formulas and a statistical impossibility theorem for the original entropy index. We then study a pairwise score on mass-bearing metric trees. It combines a normalized binary Gini--Simpson score with an abundance-weighted average of Steinhaus distances. Quadratic entropy, the Steinhaus transform, and the conflict between support continuity and evenness are established ideas \cite{rao,kosub,franzoi,ricotta}. Our results concern the tree-level aggregation, a uniform abundance bound and the signed errors that partial observations allow. The last sections distinguish one missing terminal lineage from arbitrary finite hidden populations. Throughout, observation means a specified mathematical operation; the examples use constructed trees.
+
+\input{sections/entropy}
+\input{sections/lengths}
+\input{sections/kernel}
+\input{sections/envelopes}
+\input{sections/sampling}
+\section{Computational and formal verification}
+The release supplies rational endpoint and sign certificates, synthetic comparison programs, their recorded output, and the Lean modules for the claims identified in the accompanying theorem map. A score comparison for every pair in a specified finite benchmark can establish that benchmark's counts. A universal endpoint or asymptotic statement instead uses the written proof and its separately identified formal components. The finite optimization defined in Section~\ref{sec:many} is a computability result; the general multiple-clone numerical tool implements outer bounds and checks feasible reversing trees. No patient-level empirical performance is inferred from the benchmark. AI systems assisted proof exploration, program development, formalization, drafting and release checking. Independent specialist review has not been documented for this report.
+\input{sections/references}
+\end{document}

@@ -1,0 +1,31 @@
+\section{The branch-length index of Noble and Verity}
+Take fixed positive lengths $\ell_e$, depths $d_v$ measured in those lengths and edge masses $s_e$. At depth $x$ let $S_k(x)$ be the sum of masses on direct child edges of vertex $k$ crossing the section and put $u_k=\int S_k(x)\,dx$. For an ancestor $j$ of $k$, including $k$, let $a_{jk}$ be the integral of $S_k$ over the interval starting at $2d_k-d_j$ of length the incoming edge of $j$ (infinite if $j$ is root). These intervals partition $[d_k,\infty)$. Write $P_j(x)$ for the normalized masses on the positive edges of the whole subtree of $j$ crossing the section. The arithmetic expansion of Noble and Verity \cite[Eq.\ (0.9)]{noble} uses
+\[
+ J_N^{(q)}=\frac{1}{B}\sum_{j\preceq k}\int W_{jk}(x)j_q(P_j(x))\,dx,
+ \quad W_{jk}=a_{jk}S_k/u_k,\quad B=\sum_e \ell_e s_e .
+\]
+Zero $u_k$ gives zero weight. For $r\ge2$ positive shares, $j_q=H_q/\log r$, where $H_1=H$ and $H_q=\log(\sum p_i^q)/(1-q)$ for $q\ne1$. A single positive share has $j_q=1$. The denominator equals the mean depth by summing over the edges. The preprint's left-hand power-mean subscript and right-hand expansion differ; we use the displayed arithmetic expansion, also the convention in the authors' Shannon implementation.
+
+\begin{theorem}\label{thm:nv}
+For $q>0$, on a finite positive-length tree let $p(t)\to p^0$ with stable positive edge support for small $t>0$ and $B_0>0$. Delete all zero-mass subtrees while retaining unary vertices. At a section of positive limiting weight let $n,r$ count positive edges in the subtree of the averaging ancestor before and after deletion. The post-deletion score minus the initial limit equals $B_0^{-1}\sum_{j\preceq k}\int W^0_{jk}g_{jk}$, with
+\[
+ g_{jk}=\begin{cases}
+ 0&r=n,\\ 1&r=1<n,\\
+ H_q(P_j^0)(1/\log r-1/\log n)&2\le r<n .
+ \end{cases}
+\]
+Its sign is nonnegative. If zero-own-mass unary vertices are also suppressed by adding edge lengths, the signed jump for the Shannon index has supremum one and infimum minus one, already on originally full binary trees with two positive surviving leaves.
+\end{theorem}
+\begin{proof}
+The finite set of edge and ancestor-interval endpoints partitions the integrals into finite sums. On positive-weight terms the shares and geometric averaging weights converge; R\'enyi entropy is continuous on the closed simplex for finite $q>0$. A vanishing $u_k$ bounds the entire corresponding contribution. Subtracting local normalized entropies therefore gives exactly $g_{jk}$. With $\mathcal I$ the union of depth intervals crossed by a lost edge, the jump is at most $\int_{\mathcal I}\sum_kS^0_k(x)\,dx/B_0\le |\mathcal I|/B_0$ because one horizontal section contains disjoint masses.
+
+For the upper limit let the root have a unit edge to leaf $A$ and a unit edge to $v$, with two children $B,C$ of length $L$. The masses of $A,B,C$ are $((1-e)/2,(1-e)/2,e)$. At depths $(0,1)$ root evenness tends to one. Above depth one, the two surviving-before-limit child shares tend to $(1,0)$ and their evenness tends to zero; their total limiting weight is $L/2$. Thus the initial limit is $1/(1+L/2)$. After removing $C$ and suppressing $v$ the two equal masses on edges of lengths $1,1+L$ give evenness one in every positive section. Send $L\to\infty$.
+
+For the lower limit take two length-$n$ paths from the root. The first has a single edge; the second has $n$ unit edges. Attach a side tip of length $0<\eta<1$ at each of its $n-1$ internal points. Give these tips total mass $e$ and let the terminal endpoints approach masses $a,b>0$, $a+b=1$. Put $g=h(a)/\log2$. At the boundary, retaining unaries gives root weight $na+b$ with evenness $g$, and total unary weight $(n-1)b$ with evenness one. After suppression all sections have evenness $g$ and $B_0=n$. Thus the full signed jump is
+\[
+ -b(1-1/n)(1-g)+\Delta_{\rm keep},\qquad
+ 0\le\Delta_{\rm keep}\le(n-1)\eta/n .
+\]
+Set $a=\eta=n^{-2}$ and send $n\to\infty$. All scores lie in $[0,1]$. In a finite tree with two surviving positive leaves the local sections immediately beyond their common ancestor have positive weight and entropy, making the initial limit positive; the compressed score is positive as well. Thus the extremal signed jumps are limits.
+\end{proof}
+The three-leaf star with two masses tending to $1/2$ on unit edges and a vanishing mass on an edge of length $L$ has Shannon jump $\min(1,L)(1-\log2/\log3)$. Only this overlap interval changes its degree. With $B_0=0$ all limiting mass is at the root. Distributing a vanishing mass among two equal-length child edges in a fixed ratio gives a constant section score depending on this ratio, proving the absence of a common directional limit there.

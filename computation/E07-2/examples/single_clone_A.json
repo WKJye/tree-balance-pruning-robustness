@@ -1,0 +1,8 @@
+{
+  "nodes": [
+    {"id": "root", "parent": null},
+    {"id": "A", "parent": "root", "length": 1, "q": "2/3"},
+    {"id": "B", "parent": "root", "length": 1, "q": "1/3"}
+  ],
+  "epsilon_max": "1/100"
+}
