@@ -1,5 +1,7 @@
 # Pruning Limits and Robust Branch Balance on Weighted Rooted Trees
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24727272.svg)](https://doi.org/10.5281/zenodo.24727272)
+
 **KJye Wang · Technical Report — Version 0.1 · December 2026**
 
 [Read the paper (PDF)](manuscript/manuscript.pdf) · [LaTeX source](manuscript/main.tex) · [Theorem and evidence map](verification/theorem_mapping.md)
@@ -57,4 +59,6 @@ All numerical examples use constructed trees. AI systems assisted proof explorat
 
 ## Archive and rights
 
-The GitHub release identifies the fixed source revision and its PDF. A version DOI will be recorded here when the corresponding public archive is verified. The paper and research documentation use CC BY 4.0 and original software uses MIT. Third-party material retains its original terms. [Full rights notice](LICENSE) · [Citation metadata](CITATION.cff)
+The GitHub release identifies the fixed source revision and its PDF. Zenodo preserves this edition and its supporting materials. The citation below identifies the archived version. The paper and research documentation use CC BY 4.0 and original software uses MIT. Third-party material retains its original terms. [Full rights notice](LICENSE) · [Citation metadata](CITATION.cff)
+
+Wang, KJye (2026). *Pruning Limits and Robust Branch Balance on Weighted Rooted Trees* (Version 0.1). Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24727272) · [All versions](https://doi.org/10.5281/zenodo.24727271) · [Archived files](https://zenodo.org/records/24727272)

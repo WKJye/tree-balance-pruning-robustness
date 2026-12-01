@@ -9,6 +9,7 @@ version: "0.1"
 date-released: "2026-12-02"
 repository-code: "https://github.com/WKJye/tree-balance-pruning-robustness"
 license-url: "https://github.com/WKJye/tree-balance-pruning-robustness/blob/main/LICENSE"
+doi: "10.5281/zenodo.24727272"
 preferred-citation:
   type: report
   title: "Pruning Limits and Robust Branch Balance on Weighted Rooted Trees"
@@ -18,4 +19,7 @@ preferred-citation:
   year: 2026
   version: "0.1"
   date-released: "2026-12-02"
-  url: "https://github.com/WKJye/tree-balance-pruning-robustness"
+  doi: "10.5281/zenodo.24727272"
+  url: "https://doi.org/10.5281/zenodo.24727272"
+  publisher:
+    name: Zenodo
